@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>试跑页面 · /orders 订单列表</title>
+  <style>
+    body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f5f0;color:#192e27;padding:28px;}
+    main{max-width:860px;margin:0 auto;background:#fff;border:1px solid #cfdbd5;border-radius:12px;padding:24px 28px;}
+    h1{font-size:24px;margin:0 0 4px;} .path{color:#50665e;font-family:monospace;margin:0 0 18px;}
+    table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;}
+    th,td{border:1px solid #cfdbd5;padding:8px 10px;text-align:left;} th{background:#e6ede7;}
+  </style>
+</head>
+<body data-page="/orders">
+  <main>
+    <h1>订单列表</h1>
+    <p class="path">页面路径：/orders · 候选版试跑目标页</p>
+    <table>
+      <thead><tr><th>订单编号</th><th>状态</th><th>金额</th><th>下单时间</th></tr></thead>
+      <tbody>
+        <tr><td>ORD-20260901-01</td><td>已完成</td><td>￥299.00</td><td>2026-09-01 10:22</td></tr>
+        <tr><td>ORD-20260902-07</td><td>配送中</td><td>￥128.50</td><td>2026-09-02 18:05</td></tr>
+        <tr><td>ORD-20260903-12</td><td>待付款</td><td>￥899.00</td><td>2026-09-03 09:41</td></tr>
+      </tbody>
+    </table>
+  </main>
+  <script>window.__TRIAL_PAGE__ = { key: 'orders', path: '/orders', title: '订单列表' };</script>
+</body>
+</html>

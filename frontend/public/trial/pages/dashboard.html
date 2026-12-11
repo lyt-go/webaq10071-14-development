@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>试跑页面 · /dashboard 工作台仪表盘</title>
+  <style>
+    body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f5f0;color:#192e27;padding:28px;}
+    main{max-width:860px;margin:0 auto;background:#fff;border:1px solid #cfdbd5;border-radius:12px;padding:24px 28px;}
+    h1{font-size:24px;margin:0 0 4px;} .path{color:#50665e;font-family:monospace;margin:0 0 18px;}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;}
+    .card{border:1px solid #cfdbd5;border-radius:8px;padding:12px;background:#f7faf6;}
+    .card b{display:block;font-size:22px;font-family:monospace;} .card span{font-size:12px;color:#50665e;}
+    ol{margin:0;padding-left:20px;line-height:1.9;font-size:14px;}
+  </style>
+</head>
+<body data-page="/dashboard">
+  <main>
+    <h1>工作台仪表盘</h1>
+    <p class="path">页面路径：/dashboard · 候选版试跑目标页</p>
+    <section class="grid">
+      <div class="card"><b>3200ms</b><span>就绪时刻</span></div>
+      <div class="card"><b>150</b><span>登记采样次数</span></div>
+      <div class="card"><b>API</b><span>首字节 /api/dashboard</span></div>
+    </section>
+    <h2>加载剖面</h2>
+    <ol>
+      <li>HTML 解析与首屏骨架：680ms</li>
+      <li>样式与字体资源就绪：980ms</li>
+      <li>主 JS 执行与仪表盘渲染：2100ms</li>
+      <li>核心指标接口返回并交互就绪：3200ms</li>
+    </ol>
+  </main>
+  <script>window.__TRIAL_PAGE__ = { key: 'dashboard', path: '/dashboard', title: '工作台仪表盘' };</script>
+</body>
+</html>

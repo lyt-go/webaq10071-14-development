@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>试跑页面 · /settings 设置页</title>
+  <style>
+    body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f5f0;color:#192e27;padding:28px;}
+    main{max-width:860px;margin:0 auto;background:#fff;border:1px solid #cfdbd5;border-radius:12px;padding:24px 28px;}
+    h1{font-size:24px;margin:0 0 4px;} .path{color:#50665e;font-family:monospace;margin:0 0 18px;}
+    .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e6ede7;font-size:14px;}
+    .row label{flex:1;} .switch{width:44px;height:24px;border-radius:999px;background:#708c70;position:relative;}
+    .switch::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;}
+  </style>
+</head>
+<body data-page="/settings">
+  <main>
+    <h1>设置</h1>
+    <p class="path">页面路径：/settings · 候选版试跑目标页</p>
+    <div class="row"><label>消息通知</label><span class="switch"></span></div>
+    <div class="row"><label>个性化推荐</label><span class="switch"></span></div>
+    <div class="row"><label>深色模式</label><span class="switch" style="background:#b8c6bd"></span></div>
+    <div class="row"><label>缓存自动清理</label><span class="switch"></span></div>
+  </main>
+  <script>window.__TRIAL_PAGE__ = { key: 'settings', path: '/settings', title: '设置页' };</script>
+</body>
+</html>

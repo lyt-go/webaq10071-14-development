@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>试跑页面 · /atlas 路线图册剖面</title>
+  <style>
+    body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f5f0;color:#192e27;padding:28px;}
+    main{max-width:860px;margin:0 auto;background:#fff;border:1px solid #cfdbd5;border-radius:12px;padding:24px 28px;}
+    h1{font-size:24px;margin:0 0 4px;} .path{color:#50665e;font-family:monospace;margin:0 0 18px;}
+    .route{display:flex;flex-direction:column;gap:10px;}
+    .segment{display:grid;grid-template-columns:90px 1fr 120px;align-items:center;gap:12px;border:1px solid #cfdbd5;border-radius:8px;padding:12px 14px;background:#f7faf6;font-size:14px;}
+    .bar{height:10px;border-radius:999px;background:linear-gradient(90deg,#708c70,#173c32);}
+    .meter{font-family:monospace;color:#50665e;text-align:right;}
+  </style>
+</head>
+<body data-page="/atlas">
+  <main>
+    <h1>现场路线图册 · 沿线剖面</h1>
+    <p class="path">页面路径：/atlas · 北岭步道三段观察路线</p>
+    <section class="route" aria-live="polite">
+      <div class="segment"><b>北坡</b><div class="bar" style="width:42%"></div><span class="meter">116 至 238 米</span></div>
+      <div class="segment"><b>山脊</b><div class="bar" style="width:68%"></div><span class="meter">238 至 351 米</span></div>
+      <div class="segment"><b>东谷</b><div class="bar" style="width:38%"></div><span class="meter">351 至 127 米</span></div>
+    </section>
+  </main>
+  <script>window.__TRIAL_PAGE__ = { key: 'atlas', path: '/atlas', title: '路线图册剖面' };</script>
+</body>
+</html>

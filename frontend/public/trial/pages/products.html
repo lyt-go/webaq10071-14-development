@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>试跑页面 · /products 商品列表</title>
+  <style>
+    body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f5f0;color:#192e27;padding:28px;}
+    main{max-width:860px;margin:0 auto;background:#fff;border:1px solid #cfdbd5;border-radius:12px;padding:24px 28px;}
+    h1{font-size:24px;margin:0 0 4px;} .path{color:#50665e;font-family:monospace;margin:0 0 18px;}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;}
+    .card{border:1px solid #cfdbd5;border-radius:8px;padding:12px;background:#f7faf6;}
+    .card b{display:block;font-size:22px;font-family:monospace;} .card span{font-size:12px;color:#50665e;}
+    ol{margin:0;padding-left:20px;line-height:1.9;font-size:14px;}
+  </style>
+</head>
+<body data-page="/products">
+  <main>
+    <h1>商品列表</h1>
+    <p class="path">页面路径：/products · 候选版试跑目标页</p>
+    <section class="grid">
+      <div class="card"><b>4800ms</b><span>就绪时刻</span></div>
+      <div class="card"><b>200</b><span>登记采样次数</span></div>
+      <div class="card"><b>850ms</b><span>商品 API TTFB</span></div>
+    </section>
+    <h2>加载剖面</h2>
+    <ol>
+      <li>HTML 与筛选骨架：720ms</li>
+      <li>商品网格数据请求：850ms 首字节</li>
+      <li>hero-banner 与商品图片绘制：1800ms 起</li>
+      <li>product-grid 最大绘制完成：4100ms</li>
+      <li>列表交互就绪：4800ms</li>
+    </ol>
+  </main>
+  <script>window.__TRIAL_PAGE__ = { key: 'products', path: '/products', title: '商品列表' };</script>
+</body>
+</html>

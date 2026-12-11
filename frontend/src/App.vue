@@ -26,6 +26,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { downloadAllJson, downloadCrossModuleCsv, batchResetAll, generateCrossModuleReport } from '@/api/local-service'
+import { resetTrialRuns } from '@/data/trial-store'
 
 const reportSummary = ref('')
 
@@ -55,6 +56,7 @@ function downloadCrossModule() {
 function resetAll() {
   if (confirm('确定要重置全部模块数据为初始示例吗？当前修改将丢失！')) {
     batchResetAll()
+    resetTrialRuns()
     location.reload()
   }
 }

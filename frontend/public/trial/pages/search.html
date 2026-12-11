@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>试跑页面 · /search 搜索结果</title>
+  <style>
+    body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f5f0;color:#192e27;padding:28px;}
+    main{max-width:860px;margin:0 auto;background:#fff;border:1px solid #cfdbd5;border-radius:12px;padding:24px 28px;}
+    h1{font-size:24px;margin:0 0 4px;} .path{color:#50665e;font-family:monospace;margin:0 0 18px;}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;}
+    .card{border:1px solid #cfdbd5;border-radius:8px;padding:12px;background:#f7faf6;}
+    .card b{display:block;font-size:22px;font-family:monospace;} .card span{font-size:12px;color:#50665e;}
+    ol{margin:0;padding-left:20px;line-height:1.9;font-size:14px;}
+  </style>
+</head>
+<body data-page="/search">
+  <main>
+    <h1>搜索结果</h1>
+    <p class="path">页面路径：/search · 候选版试跑目标页</p>
+    <section class="grid">
+      <div class="card"><b>1800ms</b><span>就绪时刻</span></div>
+      <div class="card"><b>60</b><span>登记采样次数</span></div>
+      <div class="card"><b>95ms</b><span>搜索 API TTFB</span></div>
+    </section>
+    <h2>加载剖面</h2>
+    <ol>
+      <li>搜索框与筛选栏：420ms</li>
+      <li>搜索建议与结果请求：95ms 首字节</li>
+      <li>结果列表与高亮渲染：1200ms</li>
+      <li>输入新关键词可交互就绪：1800ms</li>
+    </ol>
+  </main>
+  <script>window.__TRIAL_PAGE__ = { key: 'search', path: '/search', title: '搜索结果' };</script>
+</body>
+</html>

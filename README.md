@@ -61,6 +61,19 @@ npm run build
 | 阈值监控 | `threshold` | 阈值监控 | 指标名称、预设阈值、达标判定 |
 | 导出报告 | `export` | 导出报告 | 报告格式、覆盖日期、生成时刻 |
 
+## 候选发布版批量试跑（聚合分析）
+
+聚合分析页（`/summary`）内置「候选发布版 · 所选页面批量试跑」工作台，对应代码：
+
+- `src/data/trial-types.ts` / `trial-catalog.ts` / `trial-store.ts`：试跑组（原组）、逐页测量、采用关系与 localStorage 键 `load-timeline:trial-runs`。
+- `src/domain/trial.ts`：状态计数、真实导航区间扫描的峰值并发、整组发布裁决（每页必须有本组本版真实完成且被采用的测量）。
+- `src/features/trial/trial-runner.ts`：隐藏 iframe 发起真实文档导航；两个工作槽 + 全局导航闸门保证 8 页试跑时浏览器同时在途导航不超过 2。
+- `src/views/SummaryTrialPanel.vue`：版本填写、8 个页面勾选、开始/取消、原组证据、候选版比较、发布与采用溯源。
+- `src/views/TrialTimelineView.vue`（路由 `/summary/trials/:runId`）：请求时序、并发阶梯图、逐页导航条、未发起页面清单、测量采用/单独重跑与版本对应复核。
+- 8 个真实同源目标页在 `frontend/public/trial/pages/*.html`（含 `__TRIAL_PAGE__` 完成标记）。
+
+关键规则：取消只停止领取新页面，未发起页不再导航；在途页之后真实完成或被中止的结果都写回同一原组；未真实完成的页面一律不得通过，整组汇总发布按钮在缺页时禁用。单独重跑在同一原组、同一版本下追加新测量，汇总记录通过「采用测量」「试跑组」字段固定到具体测量编号，不会借用其他候选版或同页未被采用的试跑结果补缺；聚合分析的 CSV 下载同样包含这两列。
+
 ## 约定
 
 - 所有模块共享 `frontend/src/views/WorkbenchView.vue|tsx`，读写统一走
